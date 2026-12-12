@@ -1,21 +1,9 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { delivered, profile } from '../data'
+import { Check } from '../icons'
 
-// A simplified trace of a real PinePeople request, drawn as the hero visual.
-const steps = [
-  { title: 'React + TypeScript', detail: 'GET /api/leaves' },
-  { title: 'Spring Security', detail: 'JWT verified · role checked' },
-  { title: 'Tenant filter', detail: 'scoped to one company' },
-  { title: 'Leave service', detail: 'policies · balances' },
-  { title: 'Redis (Valkey)', detail: 'served from cache', badge: 'cache hit' },
-]
-
-const START = 0.7
-const GAP = 0.32
-
+/** Hero card: who I am and what I have delivered, taken from the resume. */
 export default function HeroVisual() {
-  const reduce = useReducedMotion()
-  const total = START + steps.length * GAP
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 30, scale: 0.98 }}
@@ -25,77 +13,59 @@ export default function HeroVisual() {
     >
       <div aria-hidden className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-blue/25 via-transparent to-violet/25 blur-2xl" />
 
-      <figure className="gradient-border relative rounded-3xl bg-card/90 p-5 shadow-2xl shadow-black/40 backdrop-blur sm:p-7">
-        <figcaption className="flex items-center justify-between font-mono text-xs text-muted sm:text-[0.8rem]">
-          <span>pinepeople / request-flow</span>
-          <span className="flex items-center gap-1.5">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-blue opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-blue" />
-            </span>
-            live product
-          </span>
-        </figcaption>
+      <div className="gradient-border relative rounded-3xl bg-card/90 p-5 shadow-2xl shadow-black/40 backdrop-blur sm:p-7">
+        {/* Profile header */}
+        <div className="flex items-center gap-4">
+          <div className="relative shrink-0 rounded-full bg-gradient-to-br from-blue to-violet p-[2px]">
+            {profile.photo ? (
+              <img
+                src={profile.photo}
+                alt={`Photo of ${profile.name}`}
+                width={72}
+                height={72}
+                className="size-16 rounded-full bg-bg-2 object-cover sm:size-[4.5rem]"
+              />
+            ) : (
+              <span className="grid size-16 place-items-center rounded-full bg-bg-2 font-display text-xl font-bold sm:size-[4.5rem]">
+                GP
+              </span>
+            )}
+          </div>
+          <div className="min-w-0">
+            <p className="font-display text-lg font-semibold leading-tight sm:text-xl">{profile.name}</p>
+            <p className="mt-0.5 text-[0.95rem] text-muted">{profile.role} at PineBlue</p>
+          </div>
+        </div>
 
-        <ol className="relative mt-6 space-y-3">
-          {/* Track line and the pulse that travels down it once */}
-          <span aria-hidden className="absolute top-5 bottom-5 left-[15px] w-px bg-line-strong" />
-          <motion.span
-            aria-hidden
-            className="absolute top-5 left-[15px] w-px origin-top bg-gradient-to-b from-blue to-violet"
-            style={{ bottom: '1.25rem' }}
-            initial={{ scaleY: reduce ? 1 : 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ duration: steps.length * GAP, delay: START, ease: 'linear' }}
-          />
-
-          {steps.map((s, i) => (
+        <p className="mt-6 font-mono text-xs text-muted">What I've delivered</p>
+        <motion.ul
+          className="mt-3 space-y-2.5"
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.6 } } }}
+        >
+          {delivered.map((d) => (
             <motion.li
-              key={s.title}
-              className="relative flex items-start gap-4"
-              initial={{ opacity: reduce ? 1 : 0.35 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: START + i * GAP }}
+              key={d.title}
+              variants={{ hidden: { opacity: 0, x: 12 }, show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
+              className="flex items-start gap-3 rounded-xl bg-white/[0.03] px-4 py-3 ring-1 ring-line"
             >
-              <motion.span
-                aria-hidden
-                className="relative z-10 mt-1 grid size-[31px] shrink-0 place-items-center rounded-full bg-bg-2 ring-1 ring-line-strong"
-                initial={{ boxShadow: '0 0 0 0 rgba(57,120,246,0)' }}
-                animate={{ boxShadow: reduce ? 'none' : ['0 0 0 0 rgba(57,120,246,0)', '0 0 0 6px rgba(57,120,246,0.25)', '0 0 0 0 rgba(57,120,246,0)'] }}
-                transition={{ duration: 0.7, delay: START + i * GAP }}
-              >
-                <span className="size-2 rounded-full bg-gradient-to-br from-blue to-violet" />
-              </motion.span>
-              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-white/[0.03] px-4 py-3 ring-1 ring-line">
-                <div className="min-w-0">
-                  <p className="font-display font-semibold leading-snug">{s.title}</p>
-                  <p className="font-mono text-[0.78rem] text-muted">{s.detail}</p>
+              <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-blue/15 text-[#8fb0ff]">
+                <Check width={14} height={14} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <p className="font-display font-semibold leading-snug">{d.title}</p>
+                  <span className={`font-mono text-[0.72rem] ${d.project === 'Ziska' ? 'text-[#c4b0ff]' : 'text-[#8fb0ff]'}`}>
+                    {d.project}
+                  </span>
                 </div>
-                {s.badge && (
-                  <motion.span
-                    className="rounded-md bg-blue/15 px-2 py-0.5 font-mono text-xs text-[#8fb0ff] ring-1 ring-blue/30"
-                    initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: total + 0.1 }}
-                  >
-                    {s.badge}
-                  </motion.span>
-                )}
+                <p className="text-[0.88rem] leading-snug text-muted">{d.detail}</p>
               </div>
             </motion.li>
           ))}
-        </ol>
-
-        <motion.div
-          className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-violet/10 px-4 py-3 ring-1 ring-violet/25"
-          initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: total + 0.35, duration: 0.5 }}
-        >
-          <span className="font-display text-[0.95rem] font-semibold">Razorpay webhook</span>
-          <span className="font-mono text-[0.78rem] text-[#c4b0ff]">repeat event → skipped (idempotent)</span>
-        </motion.div>
-      </figure>
+        </motion.ul>
+      </div>
     </motion.div>
   )
 }

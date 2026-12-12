@@ -31,18 +31,8 @@ export default function App() {
         <Contact />
       </main>
       <footer className="border-t border-line">
-        <div className={`${container} flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between`}>
-          <span>
-            © {new Date().getFullYear()} {profile.fullName}
-          </span>
-          <a
-            href="https://github.com/gangadhar-patamsetti/gangadhar-patamsetti.github.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-text"
-          >
-            Source code on GitHub
-          </a>
+        <div className={`${container} py-8 text-sm text-muted`}>
+          © {new Date().getFullYear()} {profile.fullName}
         </div>
       </footer>
     </MotionConfig>

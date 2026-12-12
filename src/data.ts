@@ -14,7 +14,19 @@ export const profile = {
   // Public copy of the resume, without the phone number. Replace public/resume.pdf to update it.
   resume: '/resume.pdf',
   resumeFileName: 'Gangadhar_Patamsetti_Resume.pdf',
+  // Profile photo: put the image in public/ and set its path here, e.g. '/profile.webp'.
+  // While this is empty, the hero card shows your initials instead.
+  photo: '',
 }
+
+// Hero card: the work I delivered, in short. Taken from the resume.
+export const delivered = [
+  { title: 'Multi-tenant sign-in and roles', detail: 'Spring Security, JWT, custom roles and permissions', project: 'PinePeople' },
+  { title: 'Six HRMS modules', detail: 'Employee, attendance, leave, payroll, performance, assets', project: 'PinePeople' },
+  { title: 'Subscription billing', detail: 'Razorpay recurring payments with idempotent webhooks', project: 'PinePeople' },
+  { title: 'Caching and GST invoicing', detail: 'Redis (Valkey) caching, GST invoices and reports', project: 'PinePeople' },
+  { title: 'Greeting card checkout', detail: 'React card editor, AWS S3 images, SES emails', project: 'Ziska' },
+]
 
 export const nav = [
   { id: 'home', label: 'Home' },
