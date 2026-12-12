@@ -1,7 +1,7 @@
-import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
-import { education, experience } from '../data'
-import { Briefcase, Cap } from '../icons'
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
+import { useRef, type ReactNode } from 'react'
+import { experience } from '../data'
+import { Briefcase } from '../icons'
 import { Badge, Reveal, Section } from './ui'
 
 function TimelineItem({ icon, current, children }: { icon: ReactNode; current?: boolean; children: ReactNode }) {
@@ -21,18 +21,19 @@ function TimelineItem({ icon, current, children }: { icon: ReactNode; current?: 
 
 export default function Experience() {
   const reduce = useReducedMotion()
+  const listRef = useRef<HTMLOListElement>(null)
+  // The rail fills as the timeline moves through the screen
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 55%'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
   return (
-    <Section id="experience" title="Experience" className="bg-bg-2/60">
-      <ol className="relative max-w-4xl">
-        {/* Timeline rail, drawn as the section scrolls into view */}
+    <Section id="experience" title="Experience">
+      <ol ref={listRef} className="relative max-w-4xl">
+        {/* Timeline rail, drawn progressively as you scroll */}
         <span aria-hidden className="absolute top-12 bottom-8 left-[18px] w-px bg-line sm:left-7" />
         <motion.span
           aria-hidden
           className="absolute top-12 bottom-8 left-[18px] w-px origin-top bg-gradient-to-b from-blue via-violet to-transparent sm:left-7"
-          initial={{ scaleY: reduce ? 1 : 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          style={{ scaleY: reduce ? 1 : progress }}
         />
 
         <TimelineItem icon={<Briefcase width={19} height={19} />} current>
@@ -44,7 +45,6 @@ export default function Experience() {
             <p className="mt-1 font-display text-lg text-[#c9d1e0]">
               {experience.company}, {experience.location}
             </p>
-            <p className="mt-3 text-[0.95rem] text-muted">{experience.note}</p>
 
             <ul className="mt-6 space-y-3">
               {experience.responsibilities.map((r) => (
@@ -78,13 +78,13 @@ export default function Experience() {
           </div>
         </TimelineItem>
 
-        <TimelineItem icon={<Cap width={19} height={19} />}>
+        <TimelineItem icon={<span className="size-2 rounded-full bg-muted" />}>
           <div className="px-1 pt-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h3 className="text-xl font-semibold sm:text-2xl">{education.degree}</h3>
-              <span className="font-mono text-sm text-muted">{education.period}</span>
+              <h3 className="text-xl font-semibold sm:text-2xl">{experience.internship.title}</h3>
+              <span className="font-mono text-sm text-muted">{experience.internship.period}</span>
             </div>
-            <p className="mt-1 text-muted">{education.school}</p>
+            <p className="mt-1 text-muted">{experience.internship.detail}</p>
           </div>
         </TimelineItem>
       </ol>

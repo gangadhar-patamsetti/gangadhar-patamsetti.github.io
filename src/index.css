@@ -2,13 +2,13 @@
 
 /* Design tokens from the brief. One dark theme across the whole site. */
 @theme {
-  --color-bg: #0b1020;
-  --color-bg-2: #11182a;
-  --color-card: #151d32;
+  --color-bg: #080d1b;
+  --color-bg-2: #10182b;
+  --color-card: #151f35;
   --color-blue: #3978f6;
-  --color-violet: #9167f8;
-  --color-text: #f5f7fc;
-  --color-muted: #a7b0c0;
+  --color-violet: #9065f7;
+  --color-text: #f5f7ff;
+  --color-muted: #a7b2c7;
   --color-line: rgb(255 255 255 / 0.1);
   --color-line-strong: rgb(255 255 255 / 0.16);
 
@@ -55,7 +55,7 @@ h4 {
 
 /* Blue-to-violet text, slowly drifting. Used on a few words only. */
 .text-gradient {
-  background: linear-gradient(100deg, #3978f6 0%, #9167f8 45%, #5b8dff 75%, #3978f6 100%);
+  background: linear-gradient(100deg, #3978f6 0%, #9065f7 45%, #5b8dff 75%, #3978f6 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -86,7 +86,7 @@ h4 {
 }
 
 .glow-violet {
-  background: radial-gradient(circle, rgb(145 103 248 / 0.26), transparent 65%);
+  background: radial-gradient(circle, rgb(144 101 247 / 0.26), transparent 65%);
 }
 
 /* Gradient hairline border for the featured card */
@@ -100,7 +100,7 @@ h4 {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgb(57 120 246 / 0.7), rgb(255 255 255 / 0.08) 40%, rgb(145 103 248 / 0.6));
+  background: linear-gradient(135deg, rgb(57 120 246 / 0.7), rgb(255 255 255 / 0.08) 40%, rgb(144 101 247 / 0.6));
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -110,11 +110,43 @@ h4 {
   z-index: -1;
 }
 
+.gradient-border--violet::before {
+  background: linear-gradient(135deg, rgb(144 101 247 / 0.75), rgb(255 255 255 / 0.08) 45%, rgb(217 70 239 / 0.45));
+}
+
+/* Slow background movement for the hero glows (background only, so it can be slow) */
+.drift-a {
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.drift-b {
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(9rem, 5rem, 0) scale(1.12);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-8rem, 7rem, 0) scale(0.95);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .text-gradient {
+  .text-gradient,
+  .drift-a,
+  .drift-b {
     animation: none;
   }
 }

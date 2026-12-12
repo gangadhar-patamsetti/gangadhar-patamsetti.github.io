@@ -11,8 +11,8 @@ export default function Hero() {
     <section id="home" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-40">
       {/* Background: faint grid and two soft glows */}
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
-      <div aria-hidden className="glow-blue pointer-events-none absolute -top-40 -left-40 size-[38rem] rounded-full blur-2xl" />
-      <div aria-hidden className="glow-violet pointer-events-none absolute top-10 -right-48 size-[34rem] rounded-full blur-2xl" />
+      <div aria-hidden className="glow-blue drift-a pointer-events-none absolute -top-40 -left-40 size-[38rem] rounded-full blur-2xl" />
+      <div aria-hidden className="glow-violet drift-b pointer-events-none absolute top-10 -right-48 size-[34rem] rounded-full blur-2xl" />
 
       <div className={`${container} relative grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12`}>
         <motion.div variants={stagger} initial="hidden" animate="show">
@@ -21,14 +21,24 @@ export default function Hero() {
             {profile.location}
           </motion.p>
 
-          <motion.h1
-            variants={rise}
-            className="mt-5 text-[clamp(2.9rem,8.5vw,5.6rem)] leading-[0.98] font-bold tracking-[-0.035em]"
+          {/* Each line of the name slides up from behind a mask */}
+          <h1
+            aria-label={profile.name}
+            className="mt-5 text-[clamp(2.9rem,8.5vw,5.6rem)] leading-[1.02] font-bold tracking-[-0.035em]"
           >
-            Gangadhar
-            <br />
-            Patamsetti
-          </motion.h1>
+            {profile.name.split(' ').map((word, i) => (
+              <span key={word} aria-hidden className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  className="block"
+                  initial={{ y: '105%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {word}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
           <motion.p
             variants={rise}

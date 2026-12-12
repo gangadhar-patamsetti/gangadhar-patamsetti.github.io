@@ -18,26 +18,29 @@ export const profile = {
 
 export const nav = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
 
+// Short, checkable facts shown right under the hero. No made-up numbers.
+export const highlights = [
+  { label: 'Experience', value: 'Since March 2025', detail: 'Java full stack developer at PineBlue Software Solutions' },
+  { label: 'Products', value: 'PinePeople and Ziska', detail: 'A live multi-tenant HRMS and an e-commerce card platform' },
+  { label: 'Core stack', value: 'Java, Spring Boot, React', detail: 'TypeScript, MySQL, Redis, AWS S3 and SES, Docker' },
+  { label: 'Strengths', value: 'Secure SaaS backends', detail: 'Multi-tenancy, JWT and RBAC, idempotent payments' },
+]
+
 export const about = {
-  lead:
-    'Java full stack developer at PineBlue Software Solutions, building SaaS products used by many companies at once. I like the backend most, and I build the React screens on top too.',
-  points: [
-    { title: 'Backend and REST APIs', detail: 'Spring Boot services in a Controller–Service–Repository layout, with DTO validation and global exception handling.' },
-    { title: 'Security and multi-tenancy', detail: 'JWT authentication, role-based access and tenant-isolated data.' },
-    { title: 'Database design', detail: 'Normalised MySQL schemas, tuned queries and indexes, Redis (Valkey) caching.' },
-    { title: 'Payments and cloud', detail: 'Razorpay recurring payments with idempotent webhooks; AWS S3 and SES; Docker.' },
-  ],
-  facts: [
-    { label: 'Experience', value: 'Since March 2025' },
-    { label: 'Based in', value: 'Hyderabad, India' },
-    { label: 'Education', value: 'B.Tech, ECE, 2023' },
+  journey:
+    'I joined PineBlue Software Solutions as a Java full stack intern in March 2025 and continued as a full-time developer. I build multi-tenant SaaS products end to end, from MySQL schemas and Spring Boot APIs to React and TypeScript screens.',
+  focus: [
+    { title: 'Backend architecture and REST APIs', detail: 'Layered Spring Boot services with DTO validation and global exception handling.' },
+    { title: 'Database design and caching', detail: 'Normalised MySQL schemas, tuned queries and indexes, Redis (Valkey).' },
+    { title: 'Security and payments', detail: 'JWT, role-based access, tenant isolation and Razorpay webhooks.' },
+    { title: 'Scalable, maintainable code', detail: 'Clean structure, unit tests with JUnit 5 and Docker-based delivery.' },
   ],
 }
 
@@ -82,7 +85,7 @@ export const projects: Project[] = [
     kind: 'Enterprise multi-tenant HRMS SaaS platform',
     period: 'Feb 2026 – Present',
     description:
-      'An HR management platform that companies subscribe to. Each company gets its own isolated workspace for its people, attendance, leave, payroll, performance and assets.',
+      'A live HRMS that companies subscribe to, with an isolated workspace for each company.',
     link: { label: 'Visit PinePeople', href: 'https://pinepeople.com' },
     showcaseTitle: 'Modules I built',
     showcase: [
@@ -94,10 +97,10 @@ export const projects: Project[] = [
       { title: 'Assets', detail: 'Asset management' },
     ],
     contributions: [
-      'Tenant-isolated authentication and RBAC with Spring Security and JWT, including permissions and custom roles.',
-      'Razorpay recurring payments for subscriptions with dynamic monthly billing, and idempotent webhooks that prevent duplicate processing.',
-      'Redis (Valkey) caching to reduce database calls.',
-      'Invoice generation with GST breakdowns, tenant-wise financial reporting and reconciliation.',
+      'Tenant-isolated sign-in and RBAC with Spring Security and JWT, including custom roles',
+      'Razorpay recurring subscriptions with dynamic monthly billing and idempotent webhooks',
+      'Redis (Valkey) caching to reduce database calls',
+      'GST invoices, tenant-wise financial reports and reconciliation',
     ],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'React', 'TypeScript', 'MySQL', 'Redis (Valkey)', 'Razorpay', 'Docker'],
   },
@@ -106,7 +109,7 @@ export const projects: Project[] = [
     kind: 'E-commerce greeting card platform',
     period: 'Mar 2025 – Jan 2026',
     description:
-      'Lets shoppers attach a personalised greeting card to their order at checkout. Publishers upload card templates, which come together in one catalogue for partner retailers.',
+      'Shoppers attach a personalised greeting card to their order at checkout. Publishers’ templates feed one catalogue for partner retailers.',
     privateNote: 'Client project, not public yet',
     showcaseTitle: 'Who uses it',
     showcase: [
@@ -116,10 +119,10 @@ export const projects: Project[] = [
       { title: 'Admins', detail: 'Manage the platform' },
     ],
     contributions: [
-      '"Attach a Greeting Card" checkout feature in React and Vite, with a template-driven customisation UI for many occasions.',
-      'JWT authentication for end users, publishers and retailers, and REST APIs for the catalogue, customisation and linking cards to orders.',
-      'AWS S3 to store and serve customised card images, and AWS SES for automatic order-confirmation emails.',
-      'Multi-tenant catalogue architecture with role-based dashboards for admins, retailers, publishers and users.',
+      '“Attach a Greeting Card” checkout with a template-driven card editor in React and Vite',
+      'JWT sign-in for end users, publishers and retailers, with REST APIs for catalogue and orders',
+      'Card images on AWS S3 and order-confirmation emails through AWS SES',
+      'Multi-tenant catalogue with role-based dashboards for every user type',
     ],
     stack: ['React', 'Vite', 'Java', 'Spring Boot', 'MySQL', 'JWT', 'AWS S3', 'AWS SES'],
   },
@@ -131,6 +134,7 @@ export const experience = {
   period: 'Mar 2025 – Present',
   location: 'Hyderabad, India',
   note: 'Joined as Java Full Stack Intern (Mar 2025 – May 2025), continuing as Full-Time Developer.',
+  internship: { title: 'Java Full Stack Intern', period: 'Mar 2025 – May 2025', detail: 'Internship at PineBlue Software Solutions, followed by the full-time role above.' },
   responsibilities: [
     'Develop full-stack features for multi-tenant SaaS products using Java 17+, Spring Boot, Hibernate, React, TypeScript and MySQL, with REST APIs documented in Swagger (OpenAPI).',
     'Design normalised database schemas, optimise SQL queries and indexes in MySQL, and follow a Controller–Service–Repository architecture with global exception handling and DTO validation.',

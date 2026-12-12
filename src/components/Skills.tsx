@@ -14,7 +14,7 @@ const icons: Record<SkillGroup['icon'], ComponentType<SVGProps<SVGSVGElement>>> 
 
 export default function Skills() {
   return (
-    <Section id="skills" title="Skills" intro="The tools I use to build, secure and ship products.">
+    <Section id="skills" title="Technical expertise" intro="The tools I use to build, secure and ship products." className="bg-bg-2/60">
       <motion.div
         variants={stagger}
         initial="hidden"
@@ -31,15 +31,15 @@ export default function Skills() {
             <motion.article
               key={g.group}
               variants={rise}
-              className={`${span} relative overflow-hidden rounded-2xl bg-card p-6 ring-1 ring-line sm:p-7`}
+              className={`${span} group relative overflow-hidden rounded-2xl bg-card p-6 ring-1 ring-line transition duration-300 hover:ring-line-strong sm:p-7`}
             >
               <div
                 aria-hidden
-                className={`absolute -top-16 -right-16 size-40 rounded-full blur-2xl ${violet ? 'bg-violet/15' : 'bg-blue/15'}`}
+                className={`absolute -top-16 -right-16 size-40 rounded-full blur-2xl transition-opacity duration-500 opacity-70 group-hover:opacity-100 ${violet ? 'bg-violet/15' : 'bg-blue/15'}`}
               />
               <div className="relative flex items-center gap-3">
                 <span
-                  className={`grid size-10 place-items-center rounded-xl ${
+                  className={`grid size-10 place-items-center rounded-xl transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 ${
                     violet ? 'bg-violet/15 text-[#b89bff]' : 'bg-blue/15 text-[#7ea6ff]'
                   }`}
                 >
@@ -51,7 +51,7 @@ export default function Skills() {
                 {g.items.map((s) => (
                   <li
                     key={s}
-                    className="rounded-lg bg-white/[0.04] px-3 py-1.5 font-mono text-[0.84rem] text-[#d3d9e6] ring-1 ring-line"
+                    className="rounded-lg bg-white/[0.04] px-3 py-1.5 font-mono text-[0.84rem] text-[#d3d9e6] ring-1 ring-line transition duration-200 hover:-translate-y-0.5 hover:text-text hover:ring-line-strong"
                   >
                     {s}
                   </li>
