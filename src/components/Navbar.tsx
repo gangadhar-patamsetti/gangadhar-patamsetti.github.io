@@ -129,7 +129,7 @@ export default function Navbar() {
                       history.replaceState(null, '', `#${n.id}`)
                       requestAnimationFrame(() => document.getElementById(n.id)?.scrollIntoView({ behavior: 'smooth' }))
                     }}
-                    className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-lg font-medium ${
+                    className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium ${
                       active === n.id ? 'bg-white/[0.06] text-text' : 'text-muted'
                     }`}
                   >

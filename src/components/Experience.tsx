@@ -6,7 +6,7 @@ import { Badge, Reveal, Section } from './ui'
 
 function TimelineItem({ icon, current, children }: { icon: ReactNode; current?: boolean; children: ReactNode }) {
   return (
-    <li className="relative pb-12 pl-12 last:pb-0 sm:pl-20">
+    <li className="relative pb-8 pl-12 last:pb-0 sm:pl-20">
       <span
         className={`absolute top-0 left-0 grid size-9 place-items-center rounded-xl ring-1 sm:left-2 sm:size-10 ${
           current ? 'bg-gradient-to-br from-blue to-violet text-white ring-transparent' : 'bg-card text-muted ring-line-strong'
@@ -39,23 +39,23 @@ export default function Experience() {
         <TimelineItem icon={<Briefcase width={19} height={19} />} current>
           <div className="rounded-2xl bg-card p-5 ring-1 ring-line sm:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h3 className="text-2xl font-bold sm:text-[1.7rem]">{experience.role}</h3>
+              <h3 className="text-xl font-bold sm:text-2xl">{experience.role}</h3>
               <span className="font-mono text-sm text-[#8fb0ff]">{experience.period}</span>
             </div>
-            <p className="mt-1 font-display text-lg text-[#c9d1e0]">
+            <p className="mt-1 font-display text-base text-[#c9d1e0]">
               {experience.company}, {experience.location}
             </p>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-2.5">
               {experience.responsibilities.map((r) => (
-                <li key={r} className="flex gap-3 text-[#c9d1e0]">
+                <li key={r} className="flex gap-3 text-[0.95rem] text-[#c9d1e0]">
                   <span aria-hidden className="mt-[0.7rem] size-1.5 shrink-0 rounded-full bg-blue" />
                   <span>{r}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-7 grid gap-3">
+            <div className="mt-6 grid gap-3">
               {experience.projects.map((p) => (
                 <a
                   key={p.name}
@@ -68,7 +68,7 @@ export default function Experience() {
               ))}
             </div>
 
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Technologies used">
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
               {experience.tech.map((t) => (
                 <li key={t}>
                   <Badge>{t}</Badge>
@@ -81,7 +81,7 @@ export default function Experience() {
         <TimelineItem icon={<span className="size-2 rounded-full bg-muted" />}>
           <div className="px-1 pt-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h3 className="text-xl font-semibold sm:text-2xl">{experience.internship.title}</h3>
+              <h3 className="text-lg font-semibold sm:text-xl">{experience.internship.title}</h3>
               <span className="font-mono text-sm text-muted">{experience.internship.period}</span>
             </div>
             <p className="mt-1 text-muted">{experience.internship.detail}</p>

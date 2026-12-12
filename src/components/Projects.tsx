@@ -48,7 +48,7 @@ function ProjectCard({ p, featured, accent }: { p: Project; featured: boolean; a
     <motion.article
       whileHover={reduce ? undefined : { y: -6 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-      className={`group relative rounded-3xl bg-card p-5 transition-shadow duration-300 sm:p-8 lg:p-10 ${t.border} ${t.glow}`}
+      className={`group relative rounded-3xl bg-card p-5 transition-shadow duration-300 sm:p-8 lg:p-9 ${t.border} ${t.glow}`}
     >
       {/* Featured projects show the module panel on the right; later ones alternate sides */}
       <div className={`grid gap-8 lg:items-center lg:gap-12 ${featured ? 'lg:grid-cols-[1.1fr_0.9fr]' : 'lg:grid-cols-[0.9fr_1.1fr]'}`}>
@@ -64,20 +64,20 @@ function ProjectCard({ p, featured, accent }: { p: Project; featured: boolean; a
             <span className="text-muted">{p.period}</span>
           </div>
 
-          <h3 className={`mt-5 font-bold leading-none ${featured ? 'text-[2.6rem] sm:text-6xl' : 'text-4xl sm:text-5xl'}`}>{p.name}</h3>
-          <p className="mt-3 font-display text-lg text-[#c9d1e0]">{p.kind}</p>
-          <p className="mt-4 max-w-xl text-muted sm:text-lg">{p.description}</p>
+          <h3 className={`mt-4 font-bold leading-none ${featured ? 'text-[2.1rem] sm:text-5xl' : 'text-4xl sm:text-5xl'}`}>{p.name}</h3>
+          <p className="mt-2 font-display text-base text-[#c9d1e0] sm:text-lg">{p.kind}</p>
+          <p className="mt-3 max-w-xl text-muted">{p.description}</p>
 
-          <ul className="mt-7 space-y-2.5" aria-label="Key contributions">
+          <ul className="mt-6 space-y-2" aria-label="Key contributions">
             {p.contributions.map((c) => (
-              <li key={c} className="flex gap-3 text-[0.98rem] text-[#d3d9e6]">
+              <li key={c} className="flex gap-3 text-[0.95rem] text-[#d3d9e6]">
                 <Check width={18} height={18} className={`mt-1 shrink-0 ${t.check}`} />
                 <span>{c}</span>
               </li>
             ))}
           </ul>
 
-          <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
             {p.stack.map((s) => (
               <li key={s} className={`rounded-md px-2.5 py-1 font-mono text-[0.8rem] leading-none ring-1 ${t.badge}`}>
                 {s}
@@ -86,7 +86,7 @@ function ProjectCard({ p, featured, accent }: { p: Project; featured: boolean; a
           </ul>
 
           {p.link && (
-            <a href={p.link.href} target="_blank" rel="noopener noreferrer" className={`${btn.primary} mt-8 w-full sm:w-auto`}>
+            <a href={p.link.href} target="_blank" rel="noopener noreferrer" className={`${btn.primary} mt-7 w-full sm:w-auto`}>
               {p.link.label}
               <ArrowUpRight width={18} height={18} />
             </a>

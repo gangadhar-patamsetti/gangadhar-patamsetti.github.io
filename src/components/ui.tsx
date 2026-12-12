@@ -45,11 +45,11 @@ export function Section({
   className?: string
 }) {
   return (
-    <section id={id} className={`relative py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`relative py-14 sm:py-16 lg:py-20 ${className}`}>
       <div className={container}>
-        <Reveal className="mb-12 max-w-2xl sm:mb-14">
-          <h2 className="text-[2rem] leading-tight font-bold sm:text-5xl">{title}</h2>
-          {intro && <p className="mt-4 text-lg text-muted">{intro}</p>}
+        <Reveal className="mb-8 max-w-2xl sm:mb-10">
+          <h2 className="text-[1.75rem] leading-tight font-bold sm:text-4xl">{title}</h2>
+          {intro && <p className="mt-3 text-muted sm:text-[1.05rem]">{intro}</p>}
         </Reveal>
         {children}
       </div>
@@ -66,7 +66,7 @@ export function Badge({ children }: { children: ReactNode }) {
 }
 
 const btnBase =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition duration-200 ease-out'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold transition duration-200 ease-out'
 
 export const btn = {
   primary: `${btnBase} bg-gradient-to-r from-blue to-violet text-white shadow-[0_8px_30px_-8px_rgb(57_120_246/0.6)] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_rgb(145_103_248/0.7)]`,
@@ -81,7 +81,7 @@ export function IconLink({ href, label, children }: { href: string; label: strin
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="grid size-12 place-items-center rounded-xl text-muted ring-1 ring-line transition duration-200 hover:-translate-y-0.5 hover:text-text hover:ring-line-strong"
+      className="grid size-11 place-items-center rounded-xl text-muted ring-1 ring-line transition duration-200 hover:-translate-y-0.5 hover:text-text hover:ring-line-strong"
     >
       {children}
     </a>

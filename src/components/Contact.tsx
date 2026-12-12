@@ -22,24 +22,24 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28">
+    <section id="contact" className="relative py-14 sm:py-16 lg:py-20">
       <div className={container}>
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-card px-4 py-14 text-center ring-1 ring-line sm:px-12 sm:py-20">
+          <div className="relative overflow-hidden rounded-[2rem] bg-card px-4 py-12 text-center ring-1 ring-line sm:px-12 sm:py-14">
             <div aria-hidden className="hero-grid absolute inset-0" />
             <div aria-hidden className="glow-blue absolute -bottom-48 -left-24 size-[30rem] rounded-full blur-2xl" />
             <div aria-hidden className="glow-violet absolute -top-48 -right-24 size-[30rem] rounded-full blur-2xl" />
 
             <div className="relative mx-auto max-w-3xl">
-              <h2 className="text-[2.2rem] leading-[1.05] font-bold sm:text-6xl">
+              <h2 className="text-[1.85rem] leading-[1.1] font-bold sm:text-5xl">
                 Let's build something <span className="text-gradient">great together</span>
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
+              <p className="mx-auto mt-4 max-w-xl text-muted sm:text-[1.05rem]">
                 Have a role, a project or a question? Email is the quickest way to reach me.
               </p>
 
-              <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-                <a href={`mailto:${profile.email}`} className={`${btn.primary} text-[0.95rem] max-sm:px-3 sm:text-lg`}>
+              <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+                <a href={`mailto:${profile.email}`} className={`${btn.primary} text-[0.95rem] max-sm:px-3 sm:text-base`}>
                   <Mail className="hidden shrink-0 sm:block" />
                   <span className="break-all">{profile.email}</span>
                 </a>
@@ -49,7 +49,7 @@ export default function Contact() {
                 </button>
               </div>
 
-              <ul className="mt-8 flex flex-wrap justify-center gap-3">
+              <ul className="mt-6 flex flex-wrap justify-center gap-3">
                 {links.map((l) => (
                   <li key={l.label}>
                     <a

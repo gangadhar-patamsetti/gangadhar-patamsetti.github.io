@@ -15,7 +15,7 @@ const icons: Record<HighlightIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
 /** Backend-focused strengths, right under the hero. */
 export default function Highlights() {
   return (
-    <section aria-label="Professional highlights" className="relative pb-16 sm:pb-24">
+    <section aria-label="Professional highlights" className="relative pb-2">
       <div className={container}>
         <motion.ul
           variants={stagger}
@@ -32,7 +32,7 @@ export default function Highlights() {
               <motion.li
                 key={h.title}
                 variants={rise}
-                className={`group relative bg-card/95 p-6 ${i === highlights.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+                className={`group relative flex gap-4 bg-card/95 p-5 lg:block ${i === highlights.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
               >
                 <span
                   aria-hidden
@@ -41,14 +41,16 @@ export default function Highlights() {
                   }`}
                 />
                 <span
-                  className={`grid size-10 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${
+                  className={`grid size-10 shrink-0 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${
                     violet ? 'bg-violet/15 text-[#b89bff]' : 'bg-blue/15 text-[#7ea6ff]'
                   }`}
                 >
                   <Icon width={20} height={20} />
                 </span>
-                <h3 className="mt-4 text-[1.05rem] font-semibold leading-snug">{h.title}</h3>
-                <p className="mt-1.5 text-[0.92rem] leading-snug text-muted">{h.detail}</p>
+                <div>
+                  <h3 className="text-base font-semibold leading-snug lg:mt-3">{h.title}</h3>
+                  <p className="mt-1 text-[0.88rem] leading-snug text-muted">{h.detail}</p>
+                </div>
               </motion.li>
             )
           })}

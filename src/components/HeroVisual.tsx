@@ -9,7 +9,7 @@ export default function HeroVisual() {
       initial={{ opacity: 0, y: 30, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-      className="relative mx-auto w-full max-w-md lg:max-w-none"
+      className="relative mx-auto hidden w-full lg:block"
     >
       <div aria-hidden className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-blue/25 via-transparent to-violet/25 blur-2xl" />
 
@@ -32,14 +32,14 @@ export default function HeroVisual() {
             )}
           </div>
           <div className="min-w-0">
-            <p className="font-display text-lg font-semibold leading-tight sm:text-xl">{profile.name}</p>
+            <p className="font-display text-base font-semibold leading-tight sm:text-lg">{profile.name}</p>
             <p className="mt-0.5 text-[0.95rem] text-muted">Backend-focused, at PineBlue</p>
           </div>
         </div>
 
         <p className="mt-6 font-mono text-xs text-muted">What I've delivered on PinePeople</p>
         <motion.ul
-          className="mt-3 space-y-2.5"
+          className="mt-3 space-y-2"
           initial="hidden"
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.6 } } }}
@@ -48,14 +48,14 @@ export default function HeroVisual() {
             <motion.li
               key={d.title}
               variants={{ hidden: { opacity: 0, x: 12 }, show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
-              className="flex items-start gap-3 rounded-xl bg-white/[0.03] px-4 py-3 ring-1 ring-line"
+              className="flex items-start gap-3 rounded-xl bg-white/[0.03] px-3.5 py-2.5 ring-1 ring-line"
             >
               <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-blue/15 text-[#8fb0ff]">
                 <Check width={14} height={14} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-display font-semibold leading-snug">{d.title}</p>
-                <p className="text-[0.88rem] leading-snug text-muted">{d.detail}</p>
+                <p className="font-display text-[0.95rem] font-semibold leading-snug">{d.title}</p>
+                <p className="text-[0.84rem] leading-snug text-muted">{d.detail}</p>
               </div>
             </motion.li>
           ))}
