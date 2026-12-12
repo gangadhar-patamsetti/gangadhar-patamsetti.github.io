@@ -1,36 +1,58 @@
 import { motion } from 'motion/react'
-import { highlights } from '../data'
+import type { ComponentType, SVGProps } from 'react'
+import { highlights, type HighlightIcon } from '../data'
+import { Api, Building, Cloud, Database, Lock } from '../icons'
 import { container, rise, stagger } from './ui'
 
-/** A compact band of checkable facts directly under the hero. */
+const icons: Record<HighlightIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
+  building: Building,
+  api: Api,
+  lock: Lock,
+  database: Database,
+  cloud: Cloud,
+}
+
+/** Backend-focused strengths, right under the hero. */
 export default function Highlights() {
   return (
-    <section aria-label="Highlights" className="relative pb-16 sm:pb-24">
+    <section aria-label="Professional highlights" className="relative pb-16 sm:pb-24">
       <div className={container}>
-        <motion.dl
+        <motion.ul
           variants={stagger}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          className="grid overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4"
+          viewport={{ once: true, amount: 0.25 }}
+          className="grid overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5"
           style={{ gap: '1px' }}
         >
-          {highlights.map((h, i) => (
-            <motion.div key={h.label} variants={rise} className="relative bg-card/95 p-6 sm:p-7">
-              <span
-                aria-hidden
-                className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${
-                  i % 2 ? 'from-violet/0 via-violet/70 to-violet/0' : 'from-blue/0 via-blue/70 to-blue/0'
-                }`}
-              />
-              <dt className="font-mono text-xs text-muted">{h.label}</dt>
-              <dd>
-                <p className="mt-2 font-display text-xl font-semibold leading-tight">{h.value}</p>
-                <p className="mt-2 text-[0.95rem] leading-snug text-muted">{h.detail}</p>
-              </dd>
-            </motion.div>
-          ))}
-        </motion.dl>
+          {highlights.map((h, i) => {
+            const Icon = icons[h.icon]
+            const violet = i % 2 === 1
+            return (
+              <motion.li
+                key={h.title}
+                variants={rise}
+                className={`group relative bg-card/95 p-6 ${i === highlights.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+              >
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${
+                    violet ? 'from-violet/0 via-violet/70 to-violet/0' : 'from-blue/0 via-blue/70 to-blue/0'
+                  }`}
+                />
+                <span
+                  className={`grid size-10 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${
+                    violet ? 'bg-violet/15 text-[#b89bff]' : 'bg-blue/15 text-[#7ea6ff]'
+                  }`}
+                >
+                  <Icon width={20} height={20} />
+                </span>
+                <h3 className="mt-4 text-[1.05rem] font-semibold leading-snug">{h.title}</h3>
+                <p className="mt-1.5 text-[0.92rem] leading-snug text-muted">{h.detail}</p>
+              </motion.li>
+            )
+          })}
+        </motion.ul>
       </div>
     </section>
   )

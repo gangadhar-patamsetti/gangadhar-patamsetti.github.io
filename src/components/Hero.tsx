@@ -4,7 +4,7 @@ import { Download, GitHub, LinkedIn, MapPin, Mail } from '../icons'
 import HeroVisual from './HeroVisual'
 import { btn, container, IconLink, rise, stagger } from './ui'
 
-const coreStack = ['Java 17+', 'Spring Boot', 'React', 'TypeScript', 'MySQL', 'AWS']
+const coreStack = ['Java 17+', 'Spring Boot', 'REST APIs', 'MySQL', 'AWS', 'React']
 
 export default function Hero() {
   return (
@@ -24,7 +24,7 @@ export default function Hero() {
           {/* Each line of the name slides up from behind a mask */}
           <h1
             aria-label={profile.name}
-            className="mt-5 text-[clamp(2.9rem,8.5vw,5.6rem)] leading-[1.02] font-bold tracking-[-0.035em]"
+            className="mt-5 text-[clamp(2.8rem,8vw,5.2rem)] leading-[1.02] font-bold tracking-[-0.035em]"
           >
             {profile.name.split(' ').map((word, i) => (
               <span key={word} aria-hidden className="block overflow-hidden pb-[0.06em]">
@@ -40,14 +40,20 @@ export default function Hero() {
             ))}
           </h1>
 
-          <motion.p
-            variants={rise}
-            className="mt-5 font-display text-[clamp(1.5rem,3.6vw,2.25rem)] leading-tight font-semibold"
-          >
-            <span className="text-gradient">{profile.role}</span>
+          <motion.p variants={rise} className="mt-4 font-display text-lg font-medium text-[#c9d1e0] sm:text-xl">
+            {profile.positioning}
           </motion.p>
 
-          <motion.p variants={rise} className="mt-6 max-w-xl text-lg text-muted sm:text-[1.2rem] sm:leading-relaxed">
+          <motion.p
+            variants={rise}
+            className="mt-6 max-w-2xl font-display text-[clamp(1.6rem,3.4vw,2.35rem)] leading-[1.15] font-semibold tracking-[-0.02em]"
+          >
+            {profile.headlineStart}
+            <span className="text-gradient">{profile.headlineAccent}</span>
+            {profile.headlineEnd}
+          </motion.p>
+
+          <motion.p variants={rise} className="mt-5 max-w-xl text-lg text-muted sm:leading-relaxed">
             {profile.intro}
           </motion.p>
 

@@ -35,6 +35,9 @@ export const Shield = icon('M12 3 5 6v5.5c0 4.4 3 8.2 7 9.5 4-1.3 7-5.1 7-9.5V6l
 export const Cloud = icon('M7.5 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18.4 9 4.75 4.75 0 0 1 17.5 18.5h-10Z')
 export const Briefcase = icon('M4 8h16v11H4zM9 8V5.5h6V8M4 13h16')
 export const Cap = icon('M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Zm4 2v5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-5M21.5 9v5')
+export const Building = icon('M4 21V5l8-3v19M12 8l8 3v10M3 21h18M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1')
+export const Api = icon('m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14')
+export const Tools = icon('M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z')
 export const Mail = icon('M3.5 6.5h17v11h-17zM4 7l8 6 8-6')
 
 export const GitHub = (p: P) => (

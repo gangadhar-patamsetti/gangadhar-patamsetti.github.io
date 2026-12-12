@@ -55,7 +55,7 @@ export default function Experience() {
               ))}
             </ul>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <div className="mt-7 grid gap-3">
               {experience.projects.map((p) => (
                 <a
                   key={p.name}

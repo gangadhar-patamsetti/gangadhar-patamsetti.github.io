@@ -1,12 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { projects, type Project } from '../data'
-import { ArrowUpRight, Check, Lock } from '../icons'
+import { ArrowUpRight, Check } from '../icons'
 import { btn, rise, Section, stagger } from './ui'
 
-/**
- * Each project gets its own accent so they don't look like copies of each other:
- * PinePeople leads with electric blue, Ziska with violet.
- */
+/** Accent styles for project cards. */
 const themes = {
   blue: {
     border: 'gradient-border',
@@ -15,14 +12,6 @@ const themes = {
     check: 'text-blue',
     tag: 'bg-blue/15 text-[#8fb0ff] ring-blue/30',
     badge: 'bg-blue/[0.08] text-[#c7d6ff] ring-blue/25',
-  },
-  violet: {
-    border: 'gradient-border gradient-border--violet',
-    glow: 'shadow-[0_30px_80px_-45px_rgb(144_101_247/0.5)] hover:shadow-[0_40px_110px_-35px_rgb(144_101_247/0.7)]',
-    panel: 'bg-gradient-to-br from-violet/[0.18] via-bg-2 to-fuchsia-500/[0.08]',
-    check: 'text-violet',
-    tag: 'bg-violet/15 text-[#c4b0ff] ring-violet/30',
-    badge: 'bg-violet/[0.08] text-[#dcd0ff] ring-violet/25',
   },
 }
 
@@ -61,23 +50,16 @@ function ProjectCard({ p, featured, accent }: { p: Project; featured: boolean; a
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
       className={`group relative rounded-3xl bg-card p-5 transition-shadow duration-300 sm:p-8 lg:p-10 ${t.border} ${t.glow}`}
     >
-      {/* Alternating layout: showcase on the right for PinePeople, on the left for Ziska */}
+      {/* Featured projects show the module panel on the right; later ones alternate sides */}
       <div className={`grid gap-8 lg:items-center lg:gap-12 ${featured ? 'lg:grid-cols-[1.1fr_0.9fr]' : 'lg:grid-cols-[0.9fr_1.1fr]'}`}>
         <div className={featured ? '' : 'lg:order-2'}>
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
             {featured && <span className={`rounded-md px-2 py-1 ring-1 ${t.tag}`}>Featured</span>}
-            {p.link ? (
+            {p.link && (
               <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-400/10 px-2 py-1 text-emerald-300 ring-1 ring-emerald-400/25">
                 <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
                 Live
               </span>
-            ) : (
-              p.privateNote && (
-                <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 ring-1 ${t.tag}`}>
-                  <Lock width={13} height={13} />
-                  {p.privateNote}
-                </span>
-              )
             )}
             <span className="text-muted">{p.period}</span>
           </div>
@@ -123,13 +105,13 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      title="Featured projects"
-      intro="Products I build at PineBlue Software Solutions. The code belongs to the company and its clients, so I describe my part in them here."
+      title="Featured project"
+      intro="The product I build at PineBlue Software Solutions. The code belongs to the company, so I describe my part in it here."
     >
       <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.05 }} className="space-y-8">
         {projects.map((p, i) => (
           <motion.div key={p.name} variants={rise}>
-            <ProjectCard p={p} featured={i === 0} accent={i === 0 ? 'blue' : 'violet'} />
+            <ProjectCard p={p} featured={i === 0} accent="blue" />
           </motion.div>
         ))}
       </motion.div>

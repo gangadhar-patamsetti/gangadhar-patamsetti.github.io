@@ -5,9 +5,14 @@ export const profile = {
   name: 'Gangadhar Patamsetti',
   fullName: 'Patamsetti Naga Manikanta Gangadhar',
   role: 'Java Full Stack Developer',
+  positioning: 'Java Full Stack Developer | Backend-Focused Engineer',
+  // Hero headline; the words in `headlineAccent` get the blue-to-violet gradient
+  headlineStart: 'Building ',
+  headlineAccent: 'scalable backend systems',
+  headlineEnd: ' & modern web applications.',
   location: 'Hyderabad, India',
   intro:
-    'I build multi-tenant SaaS applications and business platforms with Java, Spring Boot, React and TypeScript, from secure sign-in and roles to subscription billing.',
+    "I'm a Java Full Stack Developer specialising in Java, Spring Boot, REST API development, database management and cloud-based application deployment. I enjoy building reliable, secure and scalable software solutions.",
   email: 'gangadharpatamsetti@gmail.com',
   github: 'https://github.com/gangadhar-patamsetti',
   linkedin: 'https://www.linkedin.com/in/naga-manikanta-gangadhar-patamsetti-44384720b',
@@ -21,11 +26,11 @@ export const profile = {
 
 // Hero card: the work I delivered, in short. Taken from the resume.
 export const delivered = [
-  { title: 'Multi-tenant sign-in and roles', detail: 'Spring Security, JWT, custom roles and permissions', project: 'PinePeople' },
-  { title: 'Six HRMS modules', detail: 'Employee, attendance, leave, payroll, performance, assets', project: 'PinePeople' },
-  { title: 'Subscription billing', detail: 'Razorpay recurring payments with idempotent webhooks', project: 'PinePeople' },
-  { title: 'Caching and GST invoicing', detail: 'Redis (Valkey) caching, GST invoices and reports', project: 'PinePeople' },
-  { title: 'Greeting card checkout', detail: 'React card editor, AWS S3 images, SES emails', project: 'Ziska' },
+  { title: 'Multi-tenant sign-in and roles', detail: 'Spring Security, JWT, custom roles and permissions' },
+  { title: 'Six HRMS modules', detail: 'Employee, attendance, leave, payroll, performance, assets' },
+  { title: 'Subscription billing', detail: 'Razorpay recurring payments with idempotent webhooks' },
+  { title: 'Faster data access', detail: 'Redis (Valkey) caching to reduce database calls' },
+  { title: 'GST invoicing and reports', detail: 'Invoices, tenant-wise reporting and reconciliation' },
 ]
 
 export const nav = [
@@ -37,12 +42,14 @@ export const nav = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Short, checkable facts shown right under the hero. No made-up numbers.
-export const highlights = [
-  { label: 'Experience', value: 'Since March 2025', detail: 'Java full stack developer at PineBlue Software Solutions' },
-  { label: 'Products', value: 'PinePeople and Ziska', detail: 'A live multi-tenant HRMS and an e-commerce card platform' },
-  { label: 'Core stack', value: 'Java, Spring Boot, React', detail: 'TypeScript, MySQL, Redis, AWS S3 and SES, Docker' },
-  { label: 'Strengths', value: 'Secure SaaS backends', detail: 'Multi-tenancy, JWT and RBAC, idempotent payments' },
+// Backend-focused strengths shown right under the hero. No made-up numbers.
+export type HighlightIcon = 'building' | 'api' | 'lock' | 'database' | 'cloud'
+export const highlights: { icon: HighlightIcon; title: string; detail: string }[] = [
+  { icon: 'building', title: 'Enterprise applications', detail: 'Multi-tenant SaaS such as the PinePeople HRMS, built in Agile teams.' },
+  { icon: 'api', title: 'REST API development', detail: 'Spring Boot APIs in a Controller–Service–Repository layout, documented with Swagger.' },
+  { icon: 'lock', title: 'Secure authentication', detail: 'JWT, Spring Security, role-based access and tenant isolation.' },
+  { icon: 'database', title: 'Database management', detail: 'Normalised MySQL schemas, query and index tuning, Redis caching.' },
+  { icon: 'cloud', title: 'Cloud deployment', detail: 'AWS EC2, RDS, S3, CloudFront and Route53, with Docker, Nginx and Certbot.' },
 ]
 
 export const about = {
@@ -56,25 +63,56 @@ export const about = {
   ],
 }
 
-export type SkillGroup = { group: string; icon: 'server' | 'layout' | 'database' | 'shield' | 'cloud'; items: string[] }
+export type SkillIcon = 'server' | 'database' | 'cloud' | 'layout' | 'tools'
+export type SkillGroup = { group: string; icon: SkillIcon; summary: string; items: string[] }
 
+// Order matters: Backend is first and shown largest.
 export const skills: SkillGroup[] = [
   {
-    group: 'Backend',
+    group: 'Backend development',
     icon: 'server',
-    items: ['Java 17+', 'Spring Boot', 'Spring MVC', 'Spring Data JPA', 'Spring Security', 'Hibernate', 'RESTful APIs', 'JDBC', 'Servlets'],
+    summary: 'Java and Spring services, REST APIs, security and payments.',
+    items: [
+      'Java 17+',
+      'Spring Framework',
+      'Spring Boot',
+      'Spring MVC',
+      'Spring Data JPA',
+      'Spring Security',
+      'Hibernate',
+      'JDBC',
+      'MyBatis',
+      'Servlets',
+      'REST APIs',
+      'JWT authentication',
+      'RBAC',
+      'Multi-tenancy',
+      'Razorpay webhooks',
+    ],
   },
-  { group: 'Frontend', icon: 'layout', items: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'Vite', 'HTML5', 'CSS3'] },
-  { group: 'Database and caching', icon: 'database', items: ['MySQL', 'SQL', 'JPA / ORM', 'Redis (Valkey)'] },
   {
-    group: 'Security and payments',
-    icon: 'shield',
-    items: ['JWT', 'RBAC', 'Multi-tenancy', 'Razorpay recurring payments', 'Webhooks', 'Idempotency'],
+    group: 'Database and data',
+    icon: 'database',
+    summary: 'Schemas, queries and caching.',
+    items: ['MySQL', 'SQL', 'Database design', 'Query optimisation', 'JPA / ORM', 'Redis (Valkey)'],
   },
   {
-    group: 'Cloud, DevOps and tools',
+    group: 'Cloud and DevOps',
     icon: 'cloud',
-    items: ['AWS S3', 'AWS SES', 'Docker', 'Git', 'GitHub', 'Swagger / OpenAPI', 'Postman', 'Maven', 'JUnit 5'],
+    summary: 'Deployment and production infrastructure.',
+    items: ['AWS EC2', 'AWS RDS', 'AWS S3', 'AWS SES', 'AWS CloudFront', 'AWS Route53', 'Docker', 'Nginx', 'Certbot'],
+  },
+  {
+    group: 'Frontend',
+    icon: 'layout',
+    summary: 'Screens on top of the APIs.',
+    items: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'],
+  },
+  {
+    group: 'Development tools',
+    icon: 'tools',
+    summary: 'Build, test and collaborate.',
+    items: ['Git', 'GitHub', 'Postman', 'Swagger / OpenAPI', 'IntelliJ IDEA', 'Maven', 'Gradle', 'JUnit 5', 'MySQL Workbench', 'Android Studio'],
   },
 ]
 
@@ -84,7 +122,6 @@ export type Project = {
   period: string
   description: string
   link?: { label: string; href: string }
-  privateNote?: string
   showcaseTitle: string
   showcase: { title: string; detail: string }[]
   contributions: string[]
@@ -114,35 +151,18 @@ export const projects: Project[] = [
       'Redis (Valkey) caching to reduce database calls',
       'GST invoices, tenant-wise financial reports and reconciliation',
     ],
-    stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'React', 'TypeScript', 'MySQL', 'Redis (Valkey)', 'Razorpay', 'Docker'],
-  },
-  {
-    name: 'Ziska',
-    kind: 'E-commerce greeting card platform',
-    period: 'Mar 2025 – Jan 2026',
-    description:
-      'Shoppers attach a personalised greeting card to their order at checkout. Publishers’ templates feed one catalogue for partner retailers.',
-    privateNote: 'Client project, not public yet',
-    showcaseTitle: 'Who uses it',
-    showcase: [
-      { title: 'Shoppers', detail: 'Customise and attach cards' },
-      { title: 'Publishers', detail: 'Upload card templates' },
-      { title: 'Retailers', detail: 'Sell from one catalogue' },
-      { title: 'Admins', detail: 'Manage the platform' },
-    ],
-    contributions: [
-      '“Attach a Greeting Card” checkout with a template-driven card editor in React and Vite',
-      'JWT sign-in for end users, publishers and retailers, with REST APIs for catalogue and orders',
-      'Card images on AWS S3 and order-confirmation emails through AWS SES',
-      'Multi-tenant catalogue with role-based dashboards for every user type',
-    ],
-    stack: ['React', 'Vite', 'Java', 'Spring Boot', 'MySQL', 'JWT', 'AWS S3', 'AWS SES'],
+    stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'Hibernate', 'MySQL', 'Redis (Valkey)', 'Razorpay', 'Docker', 'React', 'TypeScript'],
   },
 ]
 
 export const experience = {
   company: 'PineBlue Software Solutions',
   role: 'Java Full Stack Developer',
+  positioning: 'Java Full Stack Developer | Backend-Focused Engineer',
+  // Hero headline; the words in `headlineAccent` get the blue-to-violet gradient
+  headlineStart: 'Building ',
+  headlineAccent: 'scalable backend systems',
+  headlineEnd: ' & modern web applications.',
   period: 'Mar 2025 – Present',
   location: 'Hyderabad, India',
   note: 'Joined as Java Full Stack Intern (Mar 2025 – May 2025), continuing as Full-Time Developer.',
@@ -152,10 +172,9 @@ export const experience = {
     'Design normalised database schemas, optimise SQL queries and indexes in MySQL, and follow a Controller–Service–Repository architecture with global exception handling and DTO validation.',
     'Write unit tests with JUnit 5, containerise applications with Docker, use Git, and work in Agile sprints with code reviews and debugging before releases.',
   ],
-  tech: ['Java 17+', 'Spring Boot', 'Hibernate', 'React', 'TypeScript', 'MySQL', 'Swagger', 'JUnit 5', 'Docker', 'Git'],
+  tech: ['Java 17+', 'Spring Boot', 'Hibernate', 'MySQL', 'Swagger', 'JUnit 5', 'Docker', 'Git', 'React', 'TypeScript'],
   projects: [
     { name: 'PinePeople', period: 'Feb 2026 – Present' },
-    { name: 'Ziska', period: 'Mar 2025 – Jan 2026' },
   ],
 }
 

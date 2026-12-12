@@ -33,11 +33,11 @@ export default function HeroVisual() {
           </div>
           <div className="min-w-0">
             <p className="font-display text-lg font-semibold leading-tight sm:text-xl">{profile.name}</p>
-            <p className="mt-0.5 text-[0.95rem] text-muted">{profile.role} at PineBlue</p>
+            <p className="mt-0.5 text-[0.95rem] text-muted">Backend-focused, at PineBlue</p>
           </div>
         </div>
 
-        <p className="mt-6 font-mono text-xs text-muted">What I've delivered</p>
+        <p className="mt-6 font-mono text-xs text-muted">What I've delivered on PinePeople</p>
         <motion.ul
           className="mt-3 space-y-2.5"
           initial="hidden"
@@ -54,12 +54,7 @@ export default function HeroVisual() {
                 <Check width={14} height={14} />
               </span>
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <p className="font-display font-semibold leading-snug">{d.title}</p>
-                  <span className={`font-mono text-[0.72rem] ${d.project === 'Ziska' ? 'text-[#c4b0ff]' : 'text-[#8fb0ff]'}`}>
-                    {d.project}
-                  </span>
-                </div>
+                <p className="font-display font-semibold leading-snug">{d.title}</p>
                 <p className="text-[0.88rem] leading-snug text-muted">{d.detail}</p>
               </div>
             </motion.li>
