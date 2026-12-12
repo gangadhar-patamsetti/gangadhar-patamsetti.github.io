@@ -1,0 +1,77 @@
+import { motion } from 'motion/react'
+import { profile } from '../data'
+import { Download, GitHub, LinkedIn, MapPin, Mail } from '../icons'
+import HeroVisual from './HeroVisual'
+import { btn, container, IconLink, rise, stagger } from './ui'
+
+const coreStack = ['Java 17+', 'Spring Boot', 'React', 'TypeScript', 'MySQL', 'AWS']
+
+export default function Hero() {
+  return (
+    <section id="home" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-40">
+      {/* Background: faint grid and two soft glows */}
+      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
+      <div aria-hidden className="glow-blue pointer-events-none absolute -top-40 -left-40 size-[38rem] rounded-full blur-2xl" />
+      <div aria-hidden className="glow-violet pointer-events-none absolute top-10 -right-48 size-[34rem] rounded-full blur-2xl" />
+
+      <div className={`${container} relative grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12`}>
+        <motion.div variants={stagger} initial="hidden" animate="show">
+          <motion.p variants={rise} className="inline-flex items-center gap-2 font-mono text-sm text-muted">
+            <MapPin width={16} height={16} className="text-blue" />
+            {profile.location}
+          </motion.p>
+
+          <motion.h1
+            variants={rise}
+            className="mt-5 text-[clamp(2.9rem,8.5vw,5.6rem)] leading-[0.98] font-bold tracking-[-0.035em]"
+          >
+            Gangadhar
+            <br />
+            Patamsetti
+          </motion.h1>
+
+          <motion.p
+            variants={rise}
+            className="mt-5 font-display text-[clamp(1.5rem,3.6vw,2.25rem)] leading-tight font-semibold"
+          >
+            <span className="text-gradient">{profile.role}</span>
+          </motion.p>
+
+          <motion.p variants={rise} className="mt-6 max-w-xl text-lg text-muted sm:text-[1.2rem] sm:leading-relaxed">
+            {profile.intro}
+          </motion.p>
+
+          <motion.div variants={rise} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a href={profile.resume} download={profile.resumeFileName} className={btn.primary}>
+              <Download />
+              Download Resume
+            </a>
+            <a href="#contact" className={btn.secondary}>
+              <Mail />
+              Let's Connect
+            </a>
+            <div className="flex gap-3 sm:ml-1">
+              <IconLink href={profile.linkedin} label="LinkedIn">
+                <LinkedIn width={19} height={19} />
+              </IconLink>
+              <IconLink href={profile.github} label="GitHub">
+                <GitHub width={20} height={20} />
+              </IconLink>
+            </div>
+          </motion.div>
+
+          <motion.ul variants={rise} className="mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm text-muted" aria-label="Core stack">
+            {coreStack.map((s) => (
+              <li key={s} className="flex items-center gap-2">
+                <span className="size-1 rounded-full bg-blue" aria-hidden />
+                {s}
+              </li>
+            ))}
+          </motion.ul>
+        </motion.div>
+
+        <HeroVisual />
+      </div>
+    </section>
+  )
+}
